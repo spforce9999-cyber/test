@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XENO HACKS — Pricing</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#050507;color:#f5f5f7;
+  font-family:Arial,Helvetica,sans-serif;min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle at 10% 18%,rgba(255,0,80,.12),transparent 31%),
+    radial-gradient(circle at 88% 55%,rgba(45,80,255,.11),transparent 32%),
+    radial-gradient(circle at 48% 72%,rgba(0,255,190,.06),transparent 28%);
+}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 80px;position:relative}
+.badges{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px auto 55px}
+.badge{
+  border:1px solid #26262d;background:#0d0d11;border-radius:30px;
+  padding:11px 20px;color:#aaa;font-size:13px;font-weight:700;
+  box-shadow:0 8px 30px #0003
+}
+.badge b{color:#14d49b;margin-right:8px}
+.hero{text-align:center;padding:15px 0 70px}
+.logo{
+  font-size:clamp(48px,7vw,82px);font-weight:950;letter-spacing:2px;
+  line-height:1;margin:0;
+}
+.logo span{
+  background:linear-gradient(90deg,#ff174f,#c56bff);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero p{
+  max-width:720px;margin:26px auto 0;color:#777;line-height:1.65;
+  font-size:15px
+}
+.game-title{
+  display:flex;align-items:center;gap:25px;justify-content:center;
+  font-size:25px;font-weight:950;margin:5px 0 22px;
+}
+.game-title:before,.game-title:after{
+  content:"";height:1px;width:130px;background:#22232a
+}
+.game-title span{color:#ff174f}
+.section-title{text-align:center;font-size:30px;font-weight:950;margin:0 0 28px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.tab{
+  border:1px solid #292930;background:#0c0c10;color:#888;
+  padding:12px 30px;border-radius:12px;font-weight:900;cursor:pointer;
+  transition:.2s
+}
+.tab:hover{color:#fff;border-color:#555}
+.tab.active.svip{background:#ff174f;border-color:#ff174f;color:#fff;box-shadow:0 0 28px #ff174f35}
+.tab.active.pvip{background:#5865f2;border-color:#5865f2;color:#fff;box-shadow:0 0 28px #5865f235}
+.tab.active.nvip{background:#13c58b;border-color:#13c58b;color:#fff;box-shadow:0 0 28px #13c58b35}
+.tier{display:none}.tier.active{display:block}
+.plan-sub{text-align:center;color:#666;font-size:13px;margin:-14px 0 22px}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{
+  background:linear-gradient(145deg,#111116,#09090c);
+  border:1px solid #24252c;border-radius:16px;padding:25px 18px;
+  text-align:center;cursor:pointer;transition:.2s
+}
+.price:hover{transform:translateY(-3px);border-color:#555}
+.price.selected{border-color:#eee;box-shadow:0 0 0 1px #fff2,0 15px 45px #0007}
+.price .period{color:#bbb;font-size:14px;font-weight:800}
+.price .amount{font-size:31px;font-weight:950;margin-top:9px}
+.svip .amount{color:#ff174f}.pvip .amount{color:#6875ff}.nvip .amount{color:#13c58b}
+.selection{
+  margin:22px 0 55px;background:#0c0c10;border:1px solid #24252b;
+  border-radius:14px;padding:15px 18px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px
+}
+.selection small{color:#666}.selection strong{display:block;margin-top:4px}
+.order-btn{
+  border:0;background:#f5f5f5;color:#08080a;border-radius:10px;
+  padding:12px 18px;font-weight:950;cursor:pointer
+}
+.features-heading{text-align:center;font-size:28px;font-weight:950;margin-bottom:8px}
+.features-sub{text-align:center;color:#666;font-size:13px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{
+  background:rgba(10,10,13,.93);border:1px solid #202128;border-radius:15px;
+  padding:21px;min-height:140px
+}
+.card h3{margin:0 0 14px;font-size:14px;letter-spacing:1.5px}
+.svip .card h3{color:#ff174f}.pvip .card h3{color:#6875ff}.nvip .card h3{color:#13c58b}
+ul{list-style:none;padding:0;margin:0}
+li{color:#aaa;font-size:13px;line-height:1.5;padding:4px 0}
+li:before{content:"✓";font-weight:900;margin-right:9px}
+.svip li:before{color:#ff174f}.pvip li:before{color:#6875ff}.nvip li:before{color:#13c58b}
+.footer{text-align:center;color:#444;font-size:11px;margin-top:55px}
+.modal{
+  display:none;position:fixed;inset:0;background:#000b;z-index:20;
+  align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(480px,100%);background:#101014;border:1px solid #303039;
+  border-radius:17px;padding:22px;box-shadow:0 25px 80px #000
+}
+.modal-box h2{margin:0 0 8px}.modal-box p{color:#999;font-size:13px}
+.summary{background:#08080b;border:1px solid #25252d;border-radius:12px;padding:15px;margin:15px 0;line-height:1.7;font-size:14px}
+.actions{display:flex;gap:10px}.actions button{flex:1;border:0;border-radius:10px;padding:12px;font-weight:900;cursor:pointer}
+.copy{background:#fff;color:#08080a}.close{background:#29292f;color:#fff}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .prices,.grid{grid-template-columns:1fr}
+  .selection{flex-direction:column;align-items:stretch}
+  .order-btn{width:100%}.game-title:before,.game-title:after{width:55px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="badges">
+    <div class="badge"><b>◈</b>Supported Windows 10 & 11</div>
+    <div class="badge"><b>◷</b>Regular Updates</div>
+    <div class="badge"><b>▣</b>Stream Proof</div>
+    <div class="badge"><b>▤</b>Free Setup</div>
+  </div>
+
+  <section class="hero">
+    <h1 class="logo">XENO <span>HACKS</span></h1>
+    <p>Ultimate Gaming Experience for both SF Rush and SF Legends. Latest IMGUI Update. Drag, Minimize, and Resize effortlessly. Built-in Anti-Detection monitoring every second. Proper use recommended. for XENO HACKS. Choose your preferred VIP plan below and explore the available packages and features.</p>
+  </section>
+
+  <div class="game-title">XENO <span>HACKS</span></div>
+  <div class="section-title">PRICING PLANS</div>
+
+  <div class="tabs">
+    <button class="tab svip active" onclick="selectTier('svip',this)">💎 SVIP</button>
+    <button class="tab pvip" onclick="selectTier('pvip',this)">💎 PVIP</button>
+    <button class="tab nvip" onclick="selectTier('nvip',this)">💎 NVIP</button>
+  </div>
+
+  <section id="svip" class="tier svip active">
+    <div class="plan-sub">Premium feature set</div>
+    <div class="prices">
+      <div class="price selected" data-tier="SVIP" data-period="15 Days" data-price="₱300" onclick="choose(this)"><div class="period">15 Days</div><div class="amount">₱300</div></div>
+      <div class="price" data-tier="SVIP" data-period="1 Month" data-price="₱370" onclick="choose(this)"><div class="period">1 Month</div><div class="amount">₱370</div></div>
+      <div class="price" data-tier="SVIP" data-period="2 Months + 15 Days" data-price="₱600" onclick="choose(this)"><div class="period">2 Months + 15 Days</div><div class="amount">₱600</div></div>
+    </div>
+    <div class="selection"><div><small>Selected package</small><strong id="sel-svip">SVIP • 15 Days • ₱300</strong></div><button class="order-btn" onclick="openOrder()">ORDER THIS PLAN</button></div>
+    <div class="features-heading">FEATURES LIST</div><div class="features-sub">Full feature breakdown per tier</div>
+    <div class="grid">
+      <div class="card"><h3>D3D</h3><ul><li>Chams (Front and Back Adjustable Colors)</li><li>Crosshair (Adjustable Colors and type)</li><li>Naked Hack (Visible Enemy Behind Walls)</li></ul></div>
+      <div class="card"><h3>ESP</h3><ul><li>Adjustable Skeleton Type</li><li>Manual Update Database</li><li>FPS Counter</li><li>Name</li><li>Health Bar</li><li>Distance</li><li>Lines</li><li>Skeleton</li><li>Weapon Name</li><li>Grenade Name</li></ul></div>
+      <div class="card"><h3>AIMBOT</h3><ul><li>Selection</li><li>AIM Type</li><li>AIM Key</li><li>AIM FOV</li><li>AIM Smoothness</li></ul></div>
+      <div class="card"><h3>PLAYER</h3><ul><li>No Flash</li><li>No Smoke</li><li>No GrenadeShake</li><li>God Mode</li><li>Kjump</li><li>SpeedHack</li><li>SuperJump</li><li>Titan Mode</li><li>Teleport</li><li>Multi Exp Points</li></ul></div>
+      <div class="card"><h3>WEAPON</h3><ul><li>Primary Damage</li><li>Secondary Damage</li><li>Melee Damage</li><li>Norecoil</li><li>Fast Switch</li><li>Rapid Fire</li><li>Unli Ammo</li><li>Long Knife</li><li>No Scope</li><li>Scope Zoom</li></ul></div>
+      <div class="card"><h3>STATS BOOSTER</h3><ul><li>Win / Lose</li><li>Kill / Death</li><li>Mission</li><li>Head Shot / Assist</li><li>Accuracy</li><li>Survival Points / Rate</li></ul></div>
+      <div class="card"><h3>GAMEHACK</h3><ul><li>Battle Mode / Auto Win</li><li>Fast Respawn / Safe Exit</li><li>Fake Lobby Chat</li><li>Fake Ingame Name</li><li>Force Host / Ping Spoofer</li><li>Killrate / Emblem Unlock</li></ul></div>
+      <div class="card"><h3>OPK</h3><ul><li>Manual Update List Name</li><li>Mode (Follow / Stay)</li><li>Type (ALL / Enemy / Single Target)</li></ul></div>
+      <div class="card"><h3>KILLHACK</h3><ul><li>Select Killer / Select Victim</li><li>Auto Head</li><li>Kill Type Weapon</li></ul></div>
+      <div class="card"><h3>SETTINGS</h3><ul><li>Stream Proof</li><li>Disable Screen Capture</li></ul></div>
+    </div>
+  </section>
+
+  <section id="pvip" class="tier pvip">
+    <div class="plan-sub">Feature set</div>
+    <div class="prices">
+      <div class="price selected" data-tier="PVIP" data-period="15 Days" data-price="₱180" onclick="choose(this)"><div class="period">15 Days</div><div class="amount">₱180</div></div>
+      <div class="price" data-tier="PVIP" data-period="1 Month" data-price="₱300" onclick="choose(this)"><div class="period">1 Month</div><div class="amount">₱300</div></div>
+      <div class="price" data-tier="PVIP" data-period="2 Months + 15 Days" data-price="₱460" onclick="choose(this)"><div class="period">2 Months + 15 Days</div><div class="amount">₱460</div></div>
+    </div>
+    <div class="selection"><div><small>Selected package</small><strong id="sel-pvip">PVIP • 15 Days • ₱180</strong></div><button class="order-btn" onclick="openOrder()">ORDER THIS PLAN</button></div>
+    <div class="features-heading">FEATURES LIST</div><div class="features-sub">Full feature breakdown per tier</div>
+    <div class="grid">
+      <div class="card"><h3>D3D</h3><ul><li>Chams</li><li>Crosshair</li><li>Naked Hack</li></ul></div>
+      <div class="card"><h3>ESP</h3><ul><li>Adjustable Skeleton Type</li><li>Manual Update Database</li><li>FPS Counter</li><li>Name</li><li>Health Bar</li><li>Distance</li><li>Lines</li><li>Skeleton</li></ul></div>
+      <div class="card"><h3>AIMBOT</h3><ul><li>Selection</li><li>AIM Type</li><li>AIM Key</li><li>AIM FOV</li><li>AIM Smoothness</li></ul></div>
+      <div class="card"><h3>PLAYER</h3><ul><li>No Flash</li><li>No Smoke</li><li>No GrenadeShake</li><li>Kjump</li><li>SpeedHack</li><li>SuperJump</li><li>Multipoint Boost</li></ul></div>
+      <div class="card"><h3>WEAPON</h3><ul><li>Primary Damage</li><li>Secondary Damage</li><li>Melee Damage</li><li>Norecoil</li><li>Fast Switch</li><li>Rapid Fire</li><li>Unli Ammo</li></ul></div>
+      <div class="card"><h3>SETTINGS</h3><ul><li>Stream Proof</li><li>Disable Screen Capture</li></ul></div>
+    </div>
+  </section>
+
+  <section id="nvip" class="tier nvip">
+    <div class="plan-sub">Feature set</div>
+    <div class="prices">
+      <div class="price selected" data-tier="NVIP" data-period="15 Days" data-price="₱150" onclick="choose(this)"><div class="period">15 Days</div><div class="amount">₱150</div></div>
+      <div class="price" data-tier="NVIP" data-period="1 Month" data-price="₱200" onclick="choose(this)"><div class="period">1 Month</div><div class="amount">₱200</div></div>
+      <div class="price" data-tier="NVIP" data-period="2 Months + 15 Days" data-price="₱370" onclick="choose(this)"><div class="period">2 Months + 15 Days</div><div class="amount">₱370</div></div>
+    </div>
+    <div class="selection"><div><small>Selected package</small><strong id="sel-nvip">NVIP • 15 Days • ₱150</strong></div><button class="order-btn" onclick="openOrder()">ORDER THIS PLAN</button></div>
+    <div class="features-heading">FEATURES LIST</div><div class="features-sub">Full feature breakdown per tier</div>
+    <div class="grid">
+      <div class="card"><h3>D3D</h3><ul><li>Chams</li><li>Crosshair</li><li>Naked Hack</li></ul></div>
+      <div class="card"><h3>ESP</h3><ul><li>Adjustable Skeleton Type</li><li>Skeleton</li></ul></div>
+      <div class="card"><h3>PLAYER</h3><ul><li>Kjump</li><li>SpeedHack</li><li>Multi Exp Points</li></ul></div>
+      <div class="card"><h3>WEAPON</h3><ul><li>Norecoil</li><li>Fast Switch</li></ul></div>
+      <div class="card"><h3>SETTINGS</h3><ul><li>Stream Proof</li></ul></div>
+    </div>
+  </section>
+
+  <div class="footer">XENO HACKS • VIP Selection & Pricing</div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeOrder()">
+  <div class="modal-box">
+    <h2>Order Summary</h2>
+    <p>Review your selected package.</p>
+    <div class="summary" id="summary"></div>
+    <div class="actions">
+      <button class="copy" onclick="copyOrder()">COPY ORDER DETAILS</button>
+      <button class="close" onclick="closeOrder()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let selected={tier:"SVIP",period:"15 Days",price:"₱300"};
+function selectTier(id,button){
+  document.querySelectorAll('.tier').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+  choose(document.querySelector('#'+id+' .price'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function choose(el){
+  const section=el.closest('.tier');
+  section.querySelectorAll('.price').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  selected={tier:el.dataset.tier,period:el.dataset.period,price:el.dataset.price};
+  const label=document.getElementById('sel-'+selected.tier.toLowerCase());
+  if(label) label.textContent=`${selected.tier} • ${selected.period} • ${selected.price}`;
+}
+function openOrder(){
+  document.getElementById('summary').innerHTML=
+    `<b>Plan:</b> ${selected.tier}<br><b>Duration:</b> ${selected.period}<br><b>Price:</b> ${selected.price}<br><br>
+     <b>Order message:</b><br>Hello! I want to order ${selected.tier} - ${selected.period} (${selected.price}).`;
+  document.getElementById('modal').classList.add('show');
+}
+function closeOrder(){document.getElementById('modal').classList.remove('show')}
+function copyOrder(){
+  navigator.clipboard.writeText(`Hello! I want to order ${selected.tier} - ${selected.period} (${selected.price}).`)
+  .then(()=>alert('Order details copied!'));
+}
+</script>
+
+<a href="https://discord.gg/ge9us9QXg"
+ target="_blank"
+ class="discord-btn">
+ 💬 JOIN DISCORD SERVER
+</a>
+
+<style>
+.discord-btn{
+ display:block;
+ width:max-content;
+ margin:30px auto;
+ padding:14px 35px;
+ background:#5865F2;
+ color:#fff;
+ text-decoration:none;
+ border-radius:12px;
+ font-weight:900;
+ font-size:15px;
+ box-shadow:0 0 25px #5865f266;
+ transition:.2s;
+}
+.discord-btn:hover{
+ transform:translateY(-3px);
+ box-shadow:0 0 40px #5865f2aa;
+}
+</style>
+
+</body>
+</html>
